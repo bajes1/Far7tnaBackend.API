@@ -9,5 +9,4 @@ public class User : BaseEntity
     public bool IsLocked { get; set; } = false;
     public string? ProfileImageUrl { get; set; }
     public DateTime? LastLoginAt { get; set; }
-    //public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }

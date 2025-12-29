@@ -1,7 +1,8 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Far7tnaBackend.Infrastructure.Persistence;
+﻿using Far7tnaBackend.Api.Application.Interfaces;
 using Far7tnaBackend.Domain.Entities;
+using Far7tnaBackend.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace Far7tnaBackend.Api.Controllers.Admin;
@@ -12,7 +13,12 @@ namespace Far7tnaBackend.Api.Controllers.Admin;
 public class UsersController : ControllerBase
 {
     private readonly AppDbContext _db;
-    public UsersController(AppDbContext db) => _db = db;
+    private readonly IAuditService _audit;
+    public UsersController(AppDbContext db,IAuditService audit)
+    {
+        _db = db;
+        _audit = audit;
+    } 
 
     // ✅ Get paginated users list
     [HttpGet]
@@ -67,6 +73,8 @@ public class UsersController : ControllerBase
         user.IsDeleted = true;
         user.UpdatedAt = DateTime.UtcNow;
         await _db.SaveChangesAsync();
+        await _audit.LogAsync(User, "Delete", "Category", user.Id);
         return NoContent();
+        
     }
 }

@@ -7,6 +7,8 @@ public class Service : BaseEntity
     public string? Description { get; set; }
     public decimal Price { get; set; }
     public bool IsBookable { get; set; } = true;
+
+    public bool IsPurchasable { get; set; }
     public Guid VendorId { get; set; }
     public Vendor Vendor { get; set; } = null!;
 

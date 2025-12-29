@@ -1,4 +1,3 @@
-using Far7tnaBackend.Api.Domain.Entities;
 
 namespace Far7tnaBackend.Domain.Entities;
 public class Product : BaseEntity
@@ -12,6 +11,7 @@ public class Product : BaseEntity
 
     public string? ImageUrl { get; set; }
     public Guid? CategoryId { get; set; }
+    public bool IsPurchasable { get; set; } = true;
 
     public Category? Category { get; set; }
     public bool IsAvailable { get; set; } = true;

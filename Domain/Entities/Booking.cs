@@ -2,16 +2,7 @@ using System;
 namespace Far7tnaBackend.Domain.Entities;
 public class Booking : BaseEntity
 {
-    //public Guid ServiceId { get; set; }
-    //public Service Service { get; set; } = null!;
-    //public Guid CustomerId { get; set; }
-    //public User Customer { get; set; } = null!;
-    //public DateTime BookingDate { get; set; }
-    //public decimal? DepositAmount { get; set; } // عربون
-    //public bool IsRefundableDeposit { get; set; } = true;
-    //public string Status { get; set; } = "Pending"; // Pending, Confirmed, Canceled
-
-   // public Guid Id { get; set; }
+  
 
     public Guid ServiceId { get; set; }
     public Service Service { get; set; } = default!;
